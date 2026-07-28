@@ -394,7 +394,7 @@ PROCEDURES = """The relevant office skill body is loaded. Follow this reusable p
 4. Save the requested output and ensure it opens successfully."""
 
 GROUND_VERIFY = """Reliability overlay:
-Before coding, silently list the request's exact strings, ordering rules, exceptions, and preservation constraints. The task request is authoritative over every generic skill heuristic. Use the simplest direct edit that satisfies that list. Before returning, review the code against each item and correct omissions. Return production code only: do not emit assertions, self-tests, or extra verification structures."""
+Before coding, silently list the request's exact strings, ordering rules, exceptions, and preservation constraints. The task request is authoritative over every generic skill heuristic. Use the simplest direct edit that satisfies that list. Return production code only: do not emit assertions, self-tests, or extra verification structures."""
 
 SYSTEM_BASE = """You are an office artifact agent. Write a Python program that performs the requested edit using openpyxl, python-docx, or python-pptx. The current directory contains the named input file. Your program must create the named output file. Return only executable Python code, with no prose."""
 
