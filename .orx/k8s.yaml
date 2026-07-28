@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: regression-tax-{{ORX_RUN}}
+spec:
+  activeDeadlineSeconds: 21600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: reproduction
+          image: vllm/vllm-openai:v0.10.2
+          command: ["bash", "-c", "$ORX_SCRIPT"]
+          env:
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: VLLM_WORKER_MULTIPROC_METHOD
+              value: spawn
+          resources:
+            requests:
+              nvidia.com/gpu: "8"
+              cpu: "48"
+              memory: "256Gi"
+            limits:
+              nvidia.com/gpu: "8"
+              memory: "256Gi"
