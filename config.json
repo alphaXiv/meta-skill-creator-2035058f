@@ -1,7 +1,7 @@
 {
   "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
   "tensor_parallel_size": 8,
-  "seed_start": 0,
+  "seed_start": 4,
   "seed_count": 4,
   "temperature": 0.7,
   "top_p": 0.9,
