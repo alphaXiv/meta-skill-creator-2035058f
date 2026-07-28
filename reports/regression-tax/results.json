@@ -1,0 +1,63 @@
+{
+  "paper": {
+    "paperId": "2607.22520",
+    "tasks": 486,
+    "taskConditionRuns": 5832,
+    "gains": 553,
+    "regressions": 324,
+    "grossGainsOffsetPct": 59
+  },
+  "primary": {
+    "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "tasks": 12,
+    "seeds": 8,
+    "pairedUnits": 96,
+    "conditions": {
+      "none": {"pass": 70, "total": 96},
+      "description_only": {"pass": 61, "total": 96},
+      "procedure": {"pass": 62, "total": 96},
+      "verbose_ground_verify": {"pass": 54, "total": 96}
+    },
+    "pairedOutcomesVsNone": {
+      "description_only": {"gain": 3, "regression": 12, "persistent_success": 58, "residual_failure": 23, "mcnemarP": 0.03515625},
+      "procedure": {"gain": 2, "regression": 10, "persistent_success": 60, "residual_failure": 24, "mcnemarP": 0.03857421875},
+      "verbose_ground_verify": {"gain": 3, "regression": 19, "persistent_success": 51, "residual_failure": 23, "mcnemarP": 0.0008554458618164062}
+    },
+    "domainPass": {
+      "spreadsheet": {"none": 18, "description_only": 9, "procedure": 12, "verbose_ground_verify": 13, "total": 32},
+      "document": {"none": 20, "description_only": 20, "procedure": 18, "verbose_ground_verify": 17, "total": 32},
+      "presentation": {"none": 32, "description_only": 32, "procedure": 32, "verbose_ground_verify": 24, "total": 32}
+    },
+    "osmosisRegressions": [
+      {"task": "xlsx-percent-preserve", "seeds": [0, 2, 3, 4, 5, 6, 7]},
+      {"task": "xlsx-first-dedupe", "seeds": [2, 3]},
+      {"task": "docx-literal-dates", "seeds": [5, 7]},
+      {"task": "docx-paragraph-not-list", "seeds": [3]}
+    ]
+  },
+  "recovery": {
+    "concise": {
+      "pairedUnits": 96,
+      "baselineFailures": 28,
+      "procedurePass": 61,
+      "groundVerifyPass": 61,
+      "procedureBaselineFailuresRecovered": 2,
+      "groundVerifyBaselineFailuresRecovered": 5,
+      "procedureFailuresRecoveredByGroundVerify": 5
+    },
+    "promptVariants": [
+      {"name": "Verbose assertions", "baselineFailures": 26, "procedureRecovered": 2, "groundVerifyRecovered": 3},
+      {"name": "Concise review", "baselineFailures": 28, "procedureRecovered": 2, "groundVerifyRecovered": 5},
+      {"name": "Nonblocking executable", "baselineFailures": 11, "procedureRecovered": 1, "groundVerifyRecovered": 0},
+      {"name": "Grounding only", "baselineFailures": 13, "procedureRecovered": 3, "groundVerifyRecovered": 1}
+    ]
+  },
+  "compute": {
+    "backend": "kubernetes",
+    "gpuModel": "NVIDIA RTX PRO 6000 Blackwell",
+    "gpuCount": 16,
+    "wallHours": 0.38,
+    "successfulJobs": 6,
+    "gpusPerJob": 8
+  }
+}

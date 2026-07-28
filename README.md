@@ -1,3 +1,33 @@
+## Reproduction: the regression tax in office-artifact agents
+
+This repository contains a public, claim-by-claim reproduction of [*The Regression Tax: Decomposing Why Skills Help—and Hurt—LLM Agents* (arXiv:2607.22520)](https://arxiv.org/abs/2607.22520). We tested whether paired evaluation exposes regressions, whether skill descriptions change outcomes without body invocation, and whether explicit grounding plus output review recovers failures better than procedure alone.
+
+**Assessment: partially reproduced.** The paper reports 553 gains and 324 regressions across 5,832 task conditions, with regressions offsetting 59% of gross gains. On our 96 paired task-seed units, descriptions alone produced 3 gains and 12 regressions, while procedure produced 2 gains and 10 regressions. Twelve description-only regressions occurred with no body loaded. A concise grounding-plus-review prompt recovered 5/28 baseline failures versus 2/28 for procedure, but both passed 61/96 overall; verbose and executable checking variants were mixed or negative.
+
+The original 486-task OfficeQA-Pro/SpreadsheetBench splits and trajectories are not released. We therefore use a bounded public substitute: 12 deterministic `.xlsx`, `.docx`, and `.pptx` fixtures, eight paired stochastic seeds, Qwen3-Coder-30B-A3B-Instruct, real OOXML artifacts, and deterministic validators. This tests the mechanisms rather than the paper’s absolute rates. All formal runs used OpenResearch Kubernetes on NVIDIA RTX PRO 6000 Blackwell GPUs, with a peak of 16 concurrent GPUs and 0.38 hours elapsed wall time.
+
+[Read the illustrated report](reports/regression-tax/report.md) · [Inspect the frozen results](reports/regression-tax/results.json) · [Open the self-contained notebook](notebooks/regression_tax_reproduction.py)
+
+[![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/alphaXiv/meta-skill-creator-2035058f/blob/main/notebooks/regression_tax_reproduction.py)
+
+### Experiment log
+
+Every experiment inherited the same exact run command. Branches vary only committed prompts or paired-seed blocks.
+
+| Branch / experiment | Purpose or change | Exact run command | Assessment / outcome | Compute |
+|---|---|---|---|---|
+| `main` | Public README, report, figures, notebook, and polished winning harness | Not run as an experiment (publication surface) | Publication only | — |
+| [Primary seeds 0–3](https://github.com/alphaXiv/meta-skill-creator-2035058f/tree/orx/python-shim-seeds-0-3) | Four contexts × 12 tasks × seeds 0–3 | `python -m pip install --quiet -r requirements-reproduction.txt && python run_reproduction.py` | No skill 36/48; descriptions 33/48; procedure 31/48; verbose G+V 27/48 | Kubernetes, 8× RTX PRO 6000 Blackwell |
+| [Primary seeds 4–7](https://github.com/alphaXiv/meta-skill-creator-2035058f/tree/orx/python-shim-seeds-4-7) | Independent paired seeds 4–7 | `python -m pip install --quiet -r requirements-reproduction.txt && python run_reproduction.py` | No skill 34/48; descriptions 28/48; procedure 31/48; verbose G+V 27/48 | Kubernetes, 8× RTX PRO 6000 Blackwell |
+| [Concise G+V seeds 0–3](https://github.com/alphaXiv/meta-skill-creator-2035058f/tree/orx/concise-task-authority-gv) | Task-authority checklist plus non-asserting review | `python -m pip install --quiet -r requirements-reproduction.txt && python run_reproduction.py` | G+V 30/48 vs procedure 29/48; baseline recovery 2 vs 0 | Kubernetes, 8× RTX PRO 6000 Blackwell |
+| [Concise G+V seeds 4–7](https://github.com/alphaXiv/meta-skill-creator-2035058f/tree/orx/concise-gv-seeds-4-7) | Independent replication of promoted prompt | `python -m pip install --quiet -r requirements-reproduction.txt && python run_reproduction.py` | G+V 31/48 vs procedure 32/48; baseline recovery 3 vs 2 | Kubernetes, 8× RTX PRO 6000 Blackwell |
+| [Nonblocking executable checks](https://github.com/alphaXiv/meta-skill-creator-2035058f/tree/orx/nonblocking-executable-gv) | Reopen/check/repair without assertions | `python -m pip install --quiet -r requirements-reproduction.txt && python run_reproduction.py` | Did not improve: G+V 29/48 vs procedure 30/48 | Kubernetes, 8× RTX PRO 6000 Blackwell |
+| [Grounding-only ablation](https://github.com/alphaXiv/meta-skill-creator-2035058f/tree/orx/grounding-only-seeds-4-7) | Remove final review instruction | `python -m pip install --quiet -r requirements-reproduction.txt && python run_reproduction.py` | Did not improve: 29/48 vs procedure 31/48 | Kubernetes, 8× RTX PRO 6000 Blackwell |
+
+Two setup generations failed before experiment code ran (shell expansion, then a missing `python` alias); their descendants preserve the manifest-only repairs. Scientific results above come only from successful Kubernetes runs with nonempty terminal logs.
+
+---
+
 <div align="center">
     <img src="./assets/sentient_logo.png" alt="Sentient" width="60%"/>
     <h1>meta-skill-creator</h1>
